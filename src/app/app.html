@@ -1,0 +1,156 @@
+<header class="header">
+  <div class="container">
+    <div class="header_logo">
+      <img src="assets/images/macaroons.png" alt="Логотип">
+    </div>
+    <nav class="navigation" [class.open]="menuOpen" id="navigation">
+      <ul>
+        <li><a (click)="scrollTo('products')">Пироженки</a></li>
+        <li><a (click)="scrollTo('information')">О нас</a></li>
+        <li><a (click)="scrollTo('order-form')">Оформить заказ</a></li>
+      </ul>
+    </nav>
+    <div class="header_phone" (click)="toggleMenu()">
+      <a href="tel:{{ phone }}">{{ phone }}</a>
+    </div>
+    <div id="close-button" [class.open]="menuOpen" (click)="toggleMenu()">
+      <svg width="48" height="48" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M4.11 2.697L2.698 4.11 6.586 8l-3.89 3.89 1.415 1.413L8 9.414l3.89 3.89 1.413-1.415L9.414 8l3.89-3.89-1.415-1.413L8 6.586l-3.89-3.89z"
+          fill="#770b1d"></path>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="content">
+  <div class="container">
+    <div class="content_text-action">
+      <div class="content_text">
+        <h1>Мягкие французские пироженки Macaroons</h1>
+        <div class="content_text-container">
+          <span>Побалуйте себя и своих близких самыми вкусными и ароматными домашними пироженками Macaroon!</span>
+        </div>
+      </div>
+      <div class="content_action">
+        <button class="content_action-button" (click)="scrollTo('products')">Выбрать макарун</button>
+      </div>
+    </div>
+    <div class="content_images-image">
+      <img src="assets/images/macaroons_box.png" alt="Коробка макарунов">
+    </div>
+  </div>
+</div>
+
+<article class="information" id="information">
+  <div class="container">
+    <div class="information_text">
+      <h1>Мы печём для вас вкуснейшие макаруны уже более 10 лет</h1>
+      <div class="information_text-description">
+        <span>Все пироженки мы готовим только из натуральных и качественных продуктов, без консервантов, ароматизаторов, красителей. Используем в приготовлении сливочное масло 82,5%, без дрожжей, маргарина, разрыхлителей и улучшителей муки.</span>
+      </div>
+    </div>
+    <div class="information_image">
+      <img src="assets/images/6.png" alt="макарун" class="animate__animated animate__fadeInRightBig">
+    </div>
+    <div class="information_advantages">
+      <div class="advantage" *ngFor="let advantage of advantages; let i = index">
+        <div class="information_advantage-circle"><span>{{ i + 1 }}</span></div>
+        <div class="information_advantage-text">
+          <h2>{{ advantage.title }}</h2>
+          <span>{{ advantage.description }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="products" id="products">
+  <article class="container">
+    <h1>Выберите свой макарун</h1>
+    <div class="slider-wrapper">
+      <button class="slider-arrow slider-arrow--prev" (click)="prevSlide()">&#8249;</button>
+      <div class="slider-viewport">
+        <div class="slider-track" [ngStyle]="trackStyle" (transitionend)="onTransitionEnd()">
+          <div class="slider-item" *ngFor="let product of renderedProducts" [ngStyle]="itemStyle">
+            <img [src]="product.image" [alt]="product.name" class="item-img">
+            <h3 class="item-title">{{ product.name }}</h3>
+            <div class="price-order">
+              <div class="quantity-price-text">
+                <span class="item-quantity">{{ product.quantity }}</span>
+                <p class="item-price">{{ product.price }}</p>
+              </div>
+              <button class="slider-item_order-button" (click)="orderProduct(product.name)">Заказать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="slider-arrow slider-arrow--next" (click)="nextSlide()">&#8250;</button>
+    </div>
+  </article>
+</section>
+
+<section class="order-form" id="order-form">
+  <div class="container">
+    <div class="order-form_image">
+      <img src="assets/images/macaron_PNG56.png" alt="макаруны" id="bottom-image">
+    </div>
+    <div class="order-form_input-data">
+      <div class="order-form_input-dataContainer" *ngIf="!orderSuccess">
+        <div class="animated-image"><img src="assets/images/клубника.png" alt="клубника"></div>
+        <div class="animated-image2"><img src="assets/images/клубника2.png" alt="клубника"></div>
+        <h1>Закажите макарун!</h1>
+        <h2>Выберите понравившийся макарун, заполните форму и ожидайте звонка нашего пекаря!</h2>
+        <form id="order" (submit)="submitOrder($event)">
+          <label>
+            <h3>Ваш выбор</h3>
+            <input type="text" class="order-form_input-data_input" [(ngModel)]="selectedProduct" name="selectedProduct"
+              placeholder="Напишите, что хотите заказать...">
+          </label>
+          <label>
+            <input type="text" class="order-form_input-data_input" [(ngModel)]="customerName" name="customerName"
+              placeholder="Ваше имя">
+          </label>
+          <label class="order-form_input-data_input-phone">
+            <h2>Заполните данные для заказа</h2>
+            <input type="text" class="order-form_input-data_input" [(ngModel)]="customerPhone" name="customerPhone"
+              placeholder="+375 (__) ___ - __ - __" maxlength="9">
+          </label>
+          <label>
+            <button class="content_action-button" type="submit">Оформить заказ</button>
+          </label>
+        </form>
+      </div>
+      <div id="afterOrder" *ngIf="orderSuccess" class="animate__animated animate__fadeInRightBig">
+        <span>Спасибо за Ваш заказ. Мы скоро свяжемся с Вами!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo animate__animated animate__fadeInLeftBig">
+      <img src="assets/images/macaroons.png" alt="логотип">
+      <span class="rights">Все права защищены, <span class="year">{{ currentYear }}</span></span>
+    </div>
+    <div class="socials">
+      <a [href]="instagramLink" target="_blank" rel="noopener">
+        <img src="assets/images/instagram.png" alt="социальная сеть">
+        <span>Мы в Instagram</span>
+      </a>
+    </div>
+    <div class="contacts animate__animated animate__fadeInRightBig">
+      <span>{{ phone }}</span>
+    </div>
+  </div>
+</footer>
+
+<div class="gift" *ngIf="showPresent">
+  <a href="#">
+    <img src="assets/images/present.png" alt="подарок">
+  </a>
+  <div class="popup">
+    Оформите заказ и получите подарок!
+  </div>
+</div>
