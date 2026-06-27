@@ -1,0 +1,16 @@
+<img [src]="product.image" [alt]="product.name" class="item-img">
+<h3 class="item-title">{{ product.name }}</h3>
+<div class="price-order">
+  <div class="quantity-price-text">
+    <span class="item-quantity">{{ product.quantity }}</span>
+    <p class="item-price">{{ product.price | currency:'BYN':'':'1.2-2' }} руб.</p>
+  </div>
+  <button
+    class="slider-item_order-button"
+    appHoverBg
+    defaultBg="linear-gradient(175deg, rgb(215, 72, 92) 0%, rgb(113, 8, 30) 100%)"
+    hoverBg="linear-gradient(175deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)"
+    (click)="order()">
+    Заказать
+  </button>
+</div>

@@ -1,20 +1,22 @@
-import { Component, HostListener, AfterViewInit } from '@angular/core';
+import { Component, HostListener, AfterViewInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-interface Advantage { title: string; description: string; }
-interface Product { image: string; name: string; quantity: string; price: string; }
+import { ProductService, Product } from './services/product.service';
+import { CartService } from './services/cart.service';
+import { AdvantagesComponent, Advantage } from './components/advantages/advantages.component';
+import { ProductCardComponent } from './components/product-card/product-card.component';
+import { HoverBgDirective } from './directives/hover-bg.directive';
+import { PhonePipe } from './pipes/phone.pipe';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, FormsModule],
+  standalone: true,
+  imports: [CommonModule, FormsModule, AdvantagesComponent, ProductCardComponent, HoverBgDirective, PhonePipe],
   templateUrl: './app.html',
-  styleUrl: './app.css'
 })
 export class App implements AfterViewInit {
-  phone = '+375 (29) 368-98-68';
+  phone = '375293689868';
   instagramLink = 'https://www.instagram.com/macaroons/';
-  showPresent = true;
 
   selectedProduct = '';
   customerName = '';
@@ -30,12 +32,10 @@ export class App implements AfterViewInit {
     { title: 'Честный продукт', description: 'Вкус, качество и безопасность наших пирогов подтверждена декларацией о соответствии, которую мы получили 22.06.2016 г.' }
   ];
 
-  products: Product[] = [
-    { image: 'assets/images/1.png', name: 'Макарун с малиной',  quantity: '1 шт.', price: '1.70 руб.' },
-    { image: 'assets/images/4.png', name: 'Макарун с манго',    quantity: '1 шт.', price: '1.70 руб.' },
-    { image: 'assets/images/5.png', name: 'Пирог с ванилью',    quantity: '1 шт.', price: '1.70 руб.' },
-    { image: 'assets/images/7.png', name: 'Пирог с фисташками', quantity: '1 шт.', price: '1.70 руб.' }
-  ];
+  private productService = inject(ProductService);
+  cartService = inject(CartService);
+
+  products: Product[] = this.productService.getProducts();
 
   readonly CARD_GAP = 20;
   slidesVisible = 4;
@@ -109,9 +109,8 @@ export class App implements AfterViewInit {
     this.menuOpen = false;
   }
 
-  orderProduct(name: string): void {
-    this.selectedProduct = name.toUpperCase();
-    this.scrollTo('order-form');
+  onProductOrdered(name: string): void {
+    alert(`${name} добавлен в корзину!`);
   }
 
   toggleMenu(): void { this.menuOpen = !this.menuOpen; }

@@ -11,7 +11,7 @@
       </ul>
     </nav>
     <div class="header_phone" (click)="toggleMenu()">
-      <a href="tel:{{ phone }}">{{ phone }}</a>
+      <a href="tel:+{{ phone }}">{{ phone | phone }}</a>
     </div>
     <div id="close-button" [class.open]="menuOpen" (click)="toggleMenu()">
       <svg width="48" height="48" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +33,14 @@
         </div>
       </div>
       <div class="content_action">
-        <button class="content_action-button" (click)="scrollTo('products')">Выбрать макарун</button>
+        <button
+          class="content_action-button"
+          appHoverBg
+          defaultBg="linear-gradient(to top, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)"
+          hoverBg="linear-gradient(to bottom, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)"
+          (click)="scrollTo('products')">
+          Выбрать макарун
+        </button>
       </div>
     </div>
     <div class="content_images-image">
@@ -53,15 +60,7 @@
     <div class="information_image">
       <img src="assets/images/6.png" alt="макарун" class="animate__animated animate__fadeInRightBig">
     </div>
-    <div class="information_advantages">
-      <div class="advantage" *ngFor="let advantage of advantages; let i = index">
-        <div class="information_advantage-circle"><span>{{ i + 1 }}</span></div>
-        <div class="information_advantage-text">
-          <h2>{{ advantage.title }}</h2>
-          <span>{{ advantage.description }}</span>
-        </div>
-      </div>
-    </div>
+    <app-advantages [advantages]="advantages"></app-advantages>
   </div>
 </article>
 
@@ -72,17 +71,12 @@
       <button class="slider-arrow slider-arrow--prev" (click)="prevSlide()">&#8249;</button>
       <div class="slider-viewport">
         <div class="slider-track" [ngStyle]="trackStyle" (transitionend)="onTransitionEnd()">
-          <div class="slider-item" *ngFor="let product of renderedProducts" [ngStyle]="itemStyle">
-            <img [src]="product.image" [alt]="product.name" class="item-img">
-            <h3 class="item-title">{{ product.name }}</h3>
-            <div class="price-order">
-              <div class="quantity-price-text">
-                <span class="item-quantity">{{ product.quantity }}</span>
-                <p class="item-price">{{ product.price }}</p>
-              </div>
-              <button class="slider-item_order-button" (click)="orderProduct(product.name)">Заказать</button>
-            </div>
-          </div>
+          <app-product-card
+            *ngFor="let product of renderedProducts"
+            [product]="product"
+            [ngStyle]="itemStyle"
+            (ordered)="onProductOrdered($event)">
+          </app-product-card>
         </div>
       </div>
       <button class="slider-arrow slider-arrow--next" (click)="nextSlide()">&#8250;</button>
@@ -117,7 +111,14 @@
               placeholder="+375 (__) ___ - __ - __" maxlength="9">
           </label>
           <label>
-            <button class="content_action-button" type="submit">Оформить заказ</button>
+            <button
+              class="content_action-button"
+              type="submit"
+              appHoverBg
+              defaultBg="linear-gradient(to top, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)"
+              hoverBg="linear-gradient(to bottom, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)">
+              Оформить заказ
+            </button>
           </label>
         </form>
       </div>
@@ -141,16 +142,19 @@
       </a>
     </div>
     <div class="contacts animate__animated animate__fadeInRightBig">
-      <span>{{ phone }}</span>
+      <span>{{ phone | phone }}</span>
     </div>
   </div>
 </footer>
 
-<div class="gift" *ngIf="showPresent">
-  <a href="#">
-    <img src="assets/images/present.png" alt="подарок">
-  </a>
-  <div class="popup">
-    Оформите заказ и получите подарок!
+<div class="cart-button">
+  <span class="cart-count" *ngIf="cartService.count > 0">{{ cartService.count }}</span>
+  <img src="assets/images/cart.png" alt="корзина" width="40" height="40">
+  <div class="cart-popup">
+    <p *ngIf="cartService.count === 0">Корзина пуста</p>
+    <ng-container *ngIf="cartService.count > 0">
+      <p>Товаров: {{ cartService.count }}</p>
+      <p>Сумма: {{ cartService.total | currency:'BYN':'':'1.2-2' }} руб.</p>
+    </ng-container>
   </div>
 </div>

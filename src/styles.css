@@ -141,7 +141,6 @@ html, body, app-root {
 }
 
 .content_action-button {
-    background-image: linear-gradient(to top, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%);
     border-radius: 30px;
     border: none;
     width: 240px;
@@ -380,7 +379,6 @@ html, body, app-root {
 }
 
 .slider-item_order-button {
-    background-image: linear-gradient(175deg, rgb(215, 72, 92) 0%, rgb(113, 8, 30) 100%);
     color: #fff;
     border: none;
     border-radius: 25px;
@@ -580,52 +578,72 @@ html, body, app-root {
     display: none;
 }
 
-.gift {
+.cart-button {
     background-image: radial-gradient(at center, #71081e, #d7485c);
-    padding: 20px;
     border-radius: 50%;
     box-shadow: 0 0 12px 3px rgba(130, 19, 40, 0.5);
     position: fixed;
     bottom: 30px;
     right: 30px;
-    width: 52px;
-    height: 52px;
+    width: 92px;
+    height: 92px;
     z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
 }
 
-.popup {
-    z-index: 1;
+.cart-count {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #fff;
+    color: #821328;
+    border: 1px solid #821328;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    font-family: Gilroy, sans-serif;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-popup {
     opacity: 0;
-    padding: 15px 0 14px 10px;
+    transform: translateX(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    position: absolute;
+    right: 105px;
+    top: 50%;
+    translate: 0 -50%;
+    background-color: rgb(254, 239, 238);
     border: 2px solid rgb(119, 10, 29);
     border-radius: 10px;
-    background-color: rgb(254, 239, 238);
-    position: absolute;
-    right: 110px;
-    top: 75px;
-    width: 172px;
-    transition-duration: 0.5s;
-    transform: translateY(0);
+    padding: 12px 15px;
+    width: 160px;
     color: #770a1d;
+    font-family: Gilroy, sans-serif;
+    font-size: 14px;
+    white-space: nowrap;
 }
 
-.popup:after {
-    top: 25px;
-    right: -9px;
-    content: "";
-    z-index: 2;
-    border-top: 2px solid rgb(119, 10, 29);
-    border-right: 2px solid rgb(119, 10, 29);
-    background-color: rgb(254, 239, 238);
-    width: 13px;
-    height: 13px;
-    transform: rotate(45deg);
-    position: absolute;
+.cart-popup p {
+    margin-bottom: 4px;
 }
 
-.gift:hover .popup {
+.cart-popup p:last-child {
+    margin-bottom: 0;
+}
+
+.cart-button:hover .cart-popup {
     opacity: 1;
-    transform: translateY(-60px);
+    transform: translateX(0);
+    pointer-events: auto;
 }
 
 @media screen and (max-width: 1620px) {
@@ -660,7 +678,7 @@ html, body, app-root {
     .order-form_input-data h3 { margin: 50px 0 20px 0; }
     .order-form_image { position: absolute; bottom: 0; right: 18px; }
     .animated-image2 { left: 594px; top: 100px; }
-    .gift { display: none; }
+    .cart-button { display: none; }
 }
 
 @media screen and (max-width: 711px) {

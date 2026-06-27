@@ -1,0 +1,9 @@
+<div class="information_advantages">
+  <div class="advantage" *ngFor="let advantage of advantages; let i = index">
+    <div class="information_advantage-circle"><span>{{ i + 1 }}</span></div>
+    <div class="information_advantage-text">
+      <h2>{{ advantage.title }}</h2>
+      <span>{{ advantage.description | truncate }}</span>
+    </div>
+  </div>
+</div>
